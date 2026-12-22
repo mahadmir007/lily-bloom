@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Lily, Just for You</title>
+<meta property="og:title" content="Lily for u ♡">
+<meta property="og:description" content="for Zama da khwakhay kas 🌸 — tap to watch it bloom.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:#020304;color:#ead9df;font-family:Georgia,serif}
+.scene{position:relative;width:min(100vw,560px);height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#18201c,#090d0b 48%,#020303 80%)}
+header{position:absolute;top:6%;width:100%;text-align:center;opacity:0;animation:fade 2s 7.2s forwards}
+h1{font-size:clamp(22px,6vw,32px);font-weight:400;margin:0;color:#f1dce4}header p{font:10px system-ui;letter-spacing:.3em;text-transform:uppercase;color:#b18a99}
+svg{position:absolute;width:100%;height:90%;bottom:3%;overflow:visible}
+.stem,.branch{fill:none;stroke:#527d50;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:grow 5.2s .2s ease-out forwards}
+.stem{stroke-width:4}.branch{stroke-width:2.7;animation-duration:1.8s;animation-delay:2.2s}
+@keyframes grow{to{stroke-dashoffset:0}}
+.leaf{fill:url(#leaf);stroke:#365f3e;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:0 100%;animation:leaf 1.4s ease-out forwards}
+.leaf.a{animation-delay:1.8s}.leaf.b{animation-delay:2.2s}.leaf.c{animation-delay:2.7s}.leaf.d{animation-delay:3.1s}.leaf.e{animation-delay:3.5s}.leaf.f{animation-delay:3.9s}
+@keyframes leaf{from{opacity:0;transform:scale(.05) rotate(-24deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+
+.bloom-wrap{transform-box:fill-box;transform-origin:50% 100%}
+.petal{fill:url(#petal);stroke:#d887a2;stroke-width:1.2;stroke-linejoin:round;opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.flower.open .petal{animation:unfurl 2.4s cubic-bezier(.2,.72,.18,1) forwards}
+.p1{--r:0deg}.p2{--r:60deg}.p3{--r:120deg}.p4{--r:180deg}.p5{--r:240deg}.p6{--r:300deg}
+.flower.open .p1{animation-delay:var(--open-delay,3.2s)}
+.flower.open .p2{animation-delay:calc(var(--open-delay,3.2s) + .14s)}
+.flower.open .p3{animation-delay:calc(var(--open-delay,3.2s) + .28s)}
+.flower.open .p4{animation-delay:calc(var(--open-delay,3.2s) + .42s)}
+.flower.open .p5{animation-delay:calc(var(--open-delay,3.2s) + .56s)}
+.flower.open .p6{animation-delay:calc(var(--open-delay,3.2s) + .7s)}
+
+@keyframes unfurl{
+  0%{opacity:0;transform:rotate(var(--r)) scale(.12,.18)}
+  20%{opacity:1}
+  70%{opacity:1;transform:rotate(var(--r)) scale(1.06,1.08)}
+  100%{opacity:1;transform:rotate(var(--r)) scale(1)}
+}
+
+.veins,.speckles,.stamens{opacity:0}
+.flower.open .veins{animation:fade .9s calc(var(--open-delay,3.2s) + 1.4s) forwards}
+.flower.open .speckles{animation:fade .9s calc(var(--open-delay,3.2s) + 1.5s) forwards}
+.flower.open .stamens{animation:fade .9s calc(var(--open-delay,3.2s) + 1.6s) forwards}
+.veins{fill:none;stroke:#f8d3dc;stroke-width:1.1}
+.speckles{fill:#a94c70}
+.anther{fill:#d7a34b;stroke:#98652e;stroke-width:.8}
+
+.bud{fill:#6f925d;stroke:#365e40;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.flower.open .bud{animation:budCycle 2.6s ease-in-out var(--bud-delay,2.4s) forwards}
+@keyframes budCycle{
+  0%{opacity:0;transform:scale(.2)}
+  30%{opacity:1;transform:scale(1)}
+  75%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(.35)}
+}
+
+.f1{--bud-delay:2.5s;--open-delay:3.4s}
+.f4{--bud-delay:2.9s;--open-delay:3.9s}
+.f2{--bud-delay:3.4s;--open-delay:4.4s}
+.f3{--bud-delay:4.1s;--open-delay:5.1s}
+.f5{--bud-delay:4.5s;--open-delay:5.5s}
+
+@keyframes fade{to{opacity:1}}
+.spark{position:absolute;color:#d9a9ba;opacity:0;animation:twinkle 3.5s ease-in-out infinite}.s1{left:15%;top:30%;animation-delay:4.5s}.s2{right:13%;top:38%;animation-delay:5.3s}.s3{left:19%;top:62%;animation-delay:6s}.s4{right:23%;top:22%;animation-delay:5s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.85;transform:scale(1.4)}}
+.footer{position:absolute;bottom:5%;width:100%;text-align:center;opacity:0;animation:fade 1.5s 7.8s forwards}.footer span{font-style:italic;font-size:17px;color:#d8b8c4}
+button{margin-top:16px;border:1px solid #765565;background:#0d0c10;color:#e1c4cf;border-radius:24px;padding:10px 20px;font:11px system-ui;letter-spacing:.1em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style></head><body><main class="scene">
+<header><h1>For you ♡</h1><p>something beautiful takes time</p></header>
+<span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+<svg id="art" viewBox="0 0 440 760" role="img" aria-label="Five pink lilies blooming on a growing green stem">
+<defs>
+<linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4f6"/><stop offset=".38" stop-color="#f5b8ca"/><stop offset=".76" stop-color="#e985a7"/><stop offset="1" stop-color="#bd5d82"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4ce91"/><stop offset=".5" stop-color="#6c9a61"/><stop offset="1" stop-color="#31583b"/></linearGradient>
+<g id="lily-parts">
+  <path class="petal p1" d="M0 0 C-22 -22 -34 -66 0 -108 C34 -66 22 -22 0 0Z"/>
+  <path class="petal p2" d="M0 0 C-22 -22 -34 -66 0 -108 C34 -66 22 -22 0 0Z"/>
+  <path class="petal p3" d="M0 0 C-22 -22 -34 -66 0 -108 C34 -66 22 -22 0 0Z"/>
+  <path class="petal p4" d="M0 0 C-22 -22 -34 -66 0 -108 C34 -66 22 -22 0 0Z"/>
+  <path class="petal p5" d="M0 0 C-22 -22 -34 -66 0 -108 C34 -66 22 -22 0 0Z"/>
+  <path class="petal p6" d="M0 0 C-22 -22 -34 -66 0 -108 C34 -66 22 -22 0 0Z"/>
+  <path class="veins" d="M0 -5 Q0 -60 0 -99 M0 -5 Q-18 -52 -23 -76 M0 -5 Q18 -52 23 -76"/>
+  <g class="speckles"><circle cx="-12" cy="-46" r="1.6"/><circle cx="11" cy="-54" r="1.6"/><circle cx="-5" cy="-66" r="1.4"/><circle cx="17" cy="-37" r="1.3"/><circle cx="-18" cy="-31" r="1.3"/><circle cx="4" cy="-42" r="1.2"/></g>
+  <g class="stamens"><path d="M0 -2 Q-19 -40 -27 -60 M0 -2 Q-8 -45 -10 -70 M0 -2 Q8 -45 10 -70 M0 -2 Q19 -40 27 -58" fill="none" stroke="#d9a34a" stroke-width="2.3"/><ellipse class="anther" cx="-27" cy="-60" rx="3.5" ry="6"/><ellipse class="anther" cx="-10" cy="-70" rx="3.5" ry="6"/><ellipse class="anther" cx="10" cy="-70" rx="3.5" ry="6"/><ellipse class="anther" cx="27" cy="-58" rx="3.5" ry="6"/></g>
+  <path class="bud" d="M0 2 C-29 -20 -22 -70 0 -91 C22 -70 29 -20 0 2Z"/>
+</g>
+</defs>
+
+<ellipse cx="218" cy="724" rx="88" ry="11" fill="#19231b" opacity=".6"/>
+<path class="stem" d="M218 720 C210 625 229 535 215 438 C199 340 218 262 215 178"/>
+<path class="branch" d="M215 515 Q155 465 120 397 M218 416 Q278 365 315 306 M215 312 Q158 264 133 219 M218 570 Q274 530 308 478"/>
+<path class="leaf a" d="M216 626 C153 571 98 593 118 630 C141 659 180 651 216 626Z"/>
+<path class="leaf b" d="M219 568 C272 512 331 528 311 564 C286 593 250 586 219 568Z"/>
+<path class="leaf c" d="M213 490 C157 443 106 455 125 489 C148 515 181 508 213 490Z"/>
+<path class="leaf d" d="M218 415 C271 363 326 378 306 414 C280 441 247 435 218 415Z"/>
+<path class="leaf e" d="M214 322 C166 275 116 285 132 317 C155 341 185 337 214 322Z"/>
+<path class="leaf f" d="M219 555 C178 518 148 527 156 550 C171 568 195 566 219 555Z"/>
+
+<g class="flower f1 open" transform="translate(120 397) rotate(-23) scale(.9)"><g class="bloom-wrap"></g></g>
+<g class="flower f2 open" transform="translate(315 306) rotate(22) scale(.96)"><g class="bloom-wrap"></g></g>
+<g class="flower f3 open" transform="translate(133 219) rotate(-19) scale(.82)"><g class="bloom-wrap"></g></g>
+<g class="flower f4 open" transform="translate(308 478) rotate(28) scale(.78)"><g class="bloom-wrap"></g></g>
+<g class="flower f5 open" transform="translate(215 178) rotate(4) scale(.88)"><g class="bloom-wrap"></g></g>
+</svg>
+<div class="footer"><span>Made with a little love ♡</span><button id="replay">↻   ↻  Gora che bia sanga wagharigi.🌸</button></div>
+</main>
+<script>
+const template = document.getElementById('lily-parts');
+function mountFlowers(root){
+  root.querySelectorAll('.bloom-wrap').forEach(wrap => {
+    wrap.replaceChildren(...Array.from(template.children).map(el => el.cloneNode(true)));
+  });
+}
+mountFlowers(document.getElementById('art'));
+
+const btn = document.getElementById('replay');
+btn.addEventListener('click', () => {
+  const scene = document.querySelector('.scene');
+  const oldSvg = document.getElementById('art');
+  const newSvg = oldSvg.cloneNode(false);
+  newSvg.innerHTML = oldSvg.innerHTML;
+  mountFlowers(newSvg);
+  oldSvg.replaceWith(newSvg);
+
+  scene.querySelectorAll('header, .footer, .spark').forEach(el => {
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+});
+</script></body></html>
